@@ -1,3 +1,11 @@
+-- Game Over/Winner
+local gameOver = false
+local winner = ""
+
+-- Scores
+local lives1 = 3
+local lives2 = 3
+
 -- PLayers
 local playerY1 = 250
 local playerY2 = 250
@@ -18,6 +26,12 @@ function love.load() ---------------------------------------------
 end
 
 function love.draw() ----------------------------------------------
+    -- Lives Display
+  love.graphics.setColor(1, 1, 1)
+  love.graphics.print("P1: " .. lives1, 30, 20)
+
+  love.graphics.setColor(1, 1, 1)
+  love.graphics.print("P2: " .. lives2, 680, 20)
   -- Paddle 1
   love.graphics.setColor(1, 1, 1)
   love.graphics.rectangle("fill", 30, playerY1, paddlewidth, paddleheight)
@@ -27,9 +41,18 @@ function love.draw() ----------------------------------------------
   -- Ball
   love.graphics.setColor(1, 1, 1)
   love.graphics.circle("fill", ballX, ballY, ballsize)
+  -- Game Over/Winner Display
+  if gameOver then
+    love.graphics.setColor(1, 1, 1)
+    love.graphics.printf(winner, 0, 250, 800, "center")
+  end
 end
 
 function love.update(dt) ------------------------------------------------
+  -- Game Stop
+    if gameOver then
+      return
+    end
   -- Bounderies
   playerY1 = math.max(0, playerY1)
   playerY1= math.min(500, playerY1)
@@ -56,14 +79,16 @@ function love.update(dt) ------------------------------------------------
   if ballX - ballsize  <= 30 + paddlewidth and
     ballX + ballsize >= 30 and
     ballY + ballsize >= playerY1 and
-    ballY - ballsize <= playerY1 + paddleheight then
+    ballY - ballsize <= playerY1 + paddleheight and
+    ballspeedX < 0 then
     ballspeedX = -ballspeedX
   end
 
   if ballX - ballsize  <= 755 + paddlewidth and
     ballX + ballsize >= 755 and
     ballY + ballsize >= playerY2 and
-    ballY - ballsize <= playerY2 + paddleheight then
+    ballY - ballsize <= playerY2 + paddleheight and
+    ballspeedX > 0 then
     ballspeedX = -ballspeedX
   end
   -- Wall Colliding
@@ -72,5 +97,25 @@ function love.update(dt) ------------------------------------------------
   end
   if ballY + ballsize >= 600 and ballspeedY > 0 then
     ballspeedY = -ballspeedY
+  end
+  -- Lives
+  if ballX + ballsize < 0 then
+    lives1 = lives1 - 1
+    ballX = 400
+    ballY = 300
+  end
+  if ballX - ballsize > 800 then
+    lives2 = lives2 - 1
+    ballX = 400
+    ballY = 300
+  end
+  -- Game Over/Winner
+  if lives1 <= 0 then
+    gameOver = true
+    winner = "PLAYER 2 WINS!"
+    elseif
+    lives2 <= 0 then
+    gameOver = true
+    winner = "PLAYER 1 WINS!"
   end
 end
