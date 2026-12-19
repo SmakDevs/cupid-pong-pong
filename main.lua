@@ -4,7 +4,6 @@ local Menu = require("menu")
 -- Game Over/Winner
 local gameOver = false
 local winner = ""
-
 -- Font Size
 local smallfont = love.graphics.newFont(10)
 -- Scores
@@ -36,6 +35,9 @@ function love.load() ---------------------------------------------
   BackMusic:setLooping(true)
   BackMusic:setVolume(0.3)
   BackMusic:play()
+
+  bigfont = love.graphics.newFont("PressStart2P-Regular.ttf", 54)
+  smallfont = love.graphics.newFont("PressStart2P-Regular.ttf", 20)
 end
 
 function love.draw() ----------------------------------------------

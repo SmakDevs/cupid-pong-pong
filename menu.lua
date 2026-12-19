@@ -1,12 +1,11 @@
 local Menu = {}
-local tittleFont = love.graphics.newFont(60)
-local smallfont = love.graphics.newFont(20)
+local smallfont = love.graphics.newFont("PressStart2P-Regular.ttf", 20)
 
 -- Menu PONG PONG
 function Menu.draw()
   love.graphics.setColor(1, 1, 1)
   --Tittle
-  love.graphics.setFont(tittleFont)
+  love.graphics.setFont(bigfont)
   love.graphics.printf("PONG PONG", 0, 80, 800, "center")
   -- Options
   love.graphics.setFont(smallfont)
