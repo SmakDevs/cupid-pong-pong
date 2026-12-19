@@ -1,4 +1,5 @@
 -- Menu
+local gameState = "menu"
 local Menu = require("menu")
 -- Game Over/Winner
 local gameOver = false
@@ -31,7 +32,10 @@ end
 
 function love.draw() ----------------------------------------------
   -- Main Menu things
-  Menu.draw()
+  if gameState == "menu" then
+    Menu.draw()
+    return
+  end
   -- Lives Display
   love.graphics.setFont(smallfont)
   love.graphics.setColor(1, 1, 1)
@@ -58,6 +62,10 @@ function love.draw() ----------------------------------------------
 end
 
 function love.update(dt) ------------------------------------------------
+  -- Menu Appearing stuff
+  if gameState ~= "playing" then
+    return
+  end
   -- Game Stop
     if gameOver then
       return
@@ -134,6 +142,8 @@ function resetGame()
   lives2 = 3
   playerY1 = 250
   playerY2 = 250
+  ballspeedX = 300
+  ballspeedX = 200
   ballX = 400
   ballY = 300
   ballsize = 15
@@ -144,5 +154,15 @@ end
 function love.keypressed(key)
   if key == "r" and gameOver then
     resetGame()
+  end
+end
+
+function love.mousepressed(x, y, button)
+  if gameState == "menu" then
+    local action = Menu.mousepressed(x, y, button)
+    if action == "play" then
+      resetGame()
+      gameState = "playing"
+    end
   end
 end
