@@ -3,8 +3,7 @@
 [![Pong Pong](https://cupid.hackclub.com/api/games/3fj7ycxmf4/thumbnail.png?v=09ac26ff2d06)](https://cupid.hackclub.com/play/3fj7ycxmf4)
 
 Pong Pong is a classic retro game I made, inspired by Arcade Retro "Pong"
-
-It's Simple and Fun
+Even if you don't enjoy the gameplay, you'll still love the Background Music
 
 **[Play it on Cupid](https://cupid.hackclub.com/play/3fj7ycxmf4)**
 

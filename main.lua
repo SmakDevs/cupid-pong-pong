@@ -29,6 +29,13 @@ local paddlespeed = 600
 
 function love.load() ---------------------------------------------
   paddleHit = love.audio.newSource("sfx/Bounce.wav", "static")
+  lifecut = love.audio.newSource("sfx/lifecut.wav", "static")
+  GameOver = love.audio.newSource("sfx/Gameover.wav", "static")
+  BackMusic = love.audio.newSource("music/music.wav", "stream")
+
+  BackMusic:setLooping(true)
+  BackMusic:setVolume(0.3)
+  BackMusic:play()
 end
 
 function love.draw() ----------------------------------------------
@@ -121,21 +128,25 @@ function love.update(dt) ------------------------------------------------
   -- Lives
   if ballX + ballsize < 0 then
     lives1 = lives1 - 1
+    love.audio.play(lifecut)
     ballX = 400
     ballY = 300
   end
   if ballX - ballsize > 800 then
     lives2 = lives2 - 1
+    love.audio.play(lifecut)
     ballX = 400
     ballY = 300
   end
   -- Game Over/Winner
   if lives1 <= 0 then
     gameOver = true
+    love.audio.play(GameOver)
     winner = "PLAYER 2 WINS!"
     elseif
     lives2 <= 0 then
     gameOver = true
+    love.audio.play(GameOver)
     winner = "PLAYER 1 WINS!"
   end
 end
