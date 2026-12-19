@@ -40,7 +40,7 @@ function love.load() ---------------------------------------------
   smallfont = love.graphics.newFont("PressStart2P-Regular.ttf", 20)
 end
 
-function love.draw() ----------------------------------------------
+function love.draw() --------------------------------------------
   -- Main Menu things
   if gameState == "menu" then
     Menu.draw()
