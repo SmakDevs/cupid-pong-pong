@@ -28,6 +28,7 @@ local paddleheight = 100
 local paddlespeed = 600
 
 function love.load() ---------------------------------------------
+  paddleHit = love.audio.newSource("sfx/Bounce.wav", "static")
 end
 
 function love.draw() ----------------------------------------------
@@ -99,6 +100,7 @@ function love.update(dt) ------------------------------------------------
     ballY - ballsize <= playerY1 + paddleheight and
     ballspeedX < 0 then
     ballspeedX = -ballspeedX
+    love.audio.play(paddleHit)
   end
 
   if ballX - ballsize  <= 755 + paddlewidth and
@@ -107,6 +109,7 @@ function love.update(dt) ------------------------------------------------
     ballY - ballsize <= playerY2 + paddleheight and
     ballspeedX > 0 then
     ballspeedX = -ballspeedX
+    love.audio.play(paddleHit)
   end
   -- Wall Colliding
   if ballY - ballsize <= 0 and ballspeedY < 0 then
