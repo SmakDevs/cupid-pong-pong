@@ -45,6 +45,7 @@ function love.draw() ----------------------------------------------
   if gameOver then
     love.graphics.setColor(1, 1, 1)
     love.graphics.printf(winner, 0, 250, 800, "center")
+    love.graphics.printf("Press R to Retry", 0, 350, 800, "center")
   end
 end
 
@@ -117,5 +118,23 @@ function love.update(dt) ------------------------------------------------
     lives2 <= 0 then
     gameOver = true
     winner = "PLAYER 1 WINS!"
+  end
+end
+
+function resetGame()
+  lives1 = 3
+  lives2 = 3
+  playerY1 = 250
+  playerY2 = 250
+  ballX = 400
+  ballY = 300
+  ballsize = 15
+  gameOver = false
+  winner = ""
+end
+
+function love.keypressed(key)
+  if key == "r" and gameOver then
+    resetGame()
   end
 end
