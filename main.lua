@@ -1,7 +1,11 @@
+-- Menu
+local Menu = require("menu")
 -- Game Over/Winner
 local gameOver = false
 local winner = ""
 
+-- Font Size
+local smallfont = love.graphics.newFont(10)
 -- Scores
 local lives1 = 3
 local lives2 = 3
@@ -26,10 +30,14 @@ function love.load() ---------------------------------------------
 end
 
 function love.draw() ----------------------------------------------
-    -- Lives Display
+  -- Main Menu things
+  Menu.draw()
+  -- Lives Display
+  love.graphics.setFont(smallfont)
   love.graphics.setColor(1, 1, 1)
   love.graphics.print("P1: " .. lives1, 30, 20)
 
+  love.graphics.setFont(smallfont)
   love.graphics.setColor(1, 1, 1)
   love.graphics.print("P2: " .. lives2, 680, 20)
   -- Paddle 1
