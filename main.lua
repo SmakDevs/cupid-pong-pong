@@ -1,5 +1,5 @@
 -- Themes
-local currentTheme = "pixel"
+local currentTheme = "space"
 -- Menu
 local gameState = "menu"
 local Menu = require("menu")
