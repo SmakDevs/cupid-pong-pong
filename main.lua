@@ -338,3 +338,14 @@ function love.mousepressed(x, y, button) ---------------------------------
     end
   end
 end
+
+-- You found hidden JOJO References in my game.
+---------------Jonathon----------------Part 1
+----------------Joseph-----------------Part 2
+----------------Jotaro-----------------Part 3
+----------------Josuke-----------------Part 4
+----------------Girno------------------Part 5
+--------------Watching-----------------Part 6
+---------Haven't watched yet-----------Part 7
+---------Haven't watched yet-----------Part 8
+---------Haven't watched yet-----------Part 9
