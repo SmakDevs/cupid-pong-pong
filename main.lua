@@ -1,5 +1,5 @@
 -- Themes
-local currentTheme = "space"
+local currentTheme = "classic"
 -- Menu
 local gameState = "menu"
 local Menu = require("menu")
@@ -56,7 +56,7 @@ function love.draw() --------------------------------------------
   -- Background
   if currentTheme == "classic" then
     love.graphics.clear(0, 0, 0)
-  elseif currentTheme == "pixel" then
+  elseif currentTheme == "night" then
     love.graphics.draw(Pixel, 0, 0, 0, 800 / Pixel:getWidth(), 600 / Pixel:getHeight())
   elseif currentTheme == "space" then
     love.graphics.draw(Space, 0, 0, 0, 800 / Space:getWidth(), 600 / Space:getHeight())
@@ -206,6 +206,10 @@ function love.mousepressed(x, y, button)
   if gameState == "menu" then
     local action = Menu.mousepressed(x, y, button)
     if action == "play" then
+      resetGame()
+      gameState = "playing"
+    elseif action == "classic" or action == "space" or action == "night" or action == "batman" or action == "sung" then
+      currentTheme = action
       resetGame()
       gameState = "playing"
     end

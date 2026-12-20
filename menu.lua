@@ -40,7 +40,17 @@ function Menu.mousepressed(x, y, button)
         return "music"
       end
     elseif menuScreen == "background" then
-      if x >= 300 and x <= 500 and y >= 520 and y <= 560 then
+      if y >= 200 and y <= 240 then
+        return "classic"
+      elseif y >= 260 and y <= 300 then
+        return "space"
+      elseif y >= 320 and y <= 360 then
+        return "night"
+      elseif y >= 380 and y <= 420 then
+        return "batman"
+      elseif y >= 480 and y <= 520 then
+        return "sung"
+      elseif y >= 520 and y <= 560 then
         menuScreen = "main"
       end
     end
