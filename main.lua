@@ -33,6 +33,7 @@ local ballY = 300
 local ballsize = 15
 local ballspeedX = 300
 local ballspeedY = 200
+local balltrail = {}
 
 -- Paddle Info
 local paddlewidth = 15
@@ -103,8 +104,12 @@ function love.draw() --------------------------------------------
   love.graphics.rectangle("fill", 755, playerY2, paddlewidth, paddleheight)
   love.graphics.origin()
   -- Ball
-  love.graphics.setColor(1, 1, 1)
+  love.graphics.setColor(0.5, 0.5, 0.5)
   love.graphics.circle("fill", ballX, ballY, ballsize)
+  for i, trail in ipairs(balltrail) do
+    love.graphics.setColor(1, 1, 1, trail.alpha)
+    love.graphics.circle("fill", trail.x, trail.y, ballsize * 0.8)
+  end
   -- Shake Effect
   if shakeDuration > 0 then
     love.graphics.translate(shakeX, shakeY)
@@ -157,6 +162,17 @@ function love.update(dt) ------------------------------------------------
   --- Ball Movement
   ballX = ballX + ballspeedX * dt
   ballY = ballY + ballspeedY * dt
+  table.insert(balltrail, {
+      x = ballX,
+      y = ballY,
+      alpha = 1
+  })
+  if #balltrail > 7 then
+    table.remove(balltrail, 1)
+  end
+  for i, trail in ipairs(balltrail) do
+    trail.alpha = trail.alpha - dt * 2
+  end
   -- Collision
   if ballX - ballsize  <= 30 + paddlewidth and
     ballX + ballsize >= 30 and
