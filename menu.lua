@@ -29,8 +29,9 @@ function Menu.draw()
     love.graphics.setFont(smallfont)
     love.graphics.printf("CONTROLS", 0, 100, 800, "center")
     love.graphics.printf("W/S for Player 1 Movement", 200, 800, "center")
+    love.graphics.printf("Arrows UP/DOWN for Player 2 Movement", 0, 260, 800, "center")
+    love.graphics.printf("Wana Return to Menu / loose a Game and Press R", 0, 320, 800, "center")
   end
-
 end
 
 function Menu.mousepressed(x, y, button)
