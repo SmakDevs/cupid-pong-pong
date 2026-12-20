@@ -1,3 +1,17 @@
+
+-- Awesome Visual Effects
+local hitcount = 0
+local messagetext = ""
+local messageAlpha = 0
+local messagetimer = 0
+
+local messages = {
+  "AWESOME !",
+  "INCREDIBLE !",
+  "NICE SHOT !",
+  "BLAH BLAH BLAH",
+  "UNSTOPPABLE"
+}
 -- Screen Shake
 local shakeDuration = 0
 local shakeMagnitude = 5
@@ -49,6 +63,8 @@ function love.load() ---------------------------------------------
   BackMusic:setLooping(true)
   BackMusic:setVolume(0.3)
   BackMusic:play()
+
+  Awesome = love.audio.newSource("sfx/Awesome.wav", "static")
 
   Space = love.graphics.newImage("Background/synth.png")
   Pixel = love.graphics.newImage("Background/Cyber.png")
@@ -104,7 +120,7 @@ function love.draw() --------------------------------------------
   love.graphics.rectangle("fill", 755, playerY2, paddlewidth, paddleheight)
   love.graphics.origin()
   -- Ball
-  love.graphics.setColor(0.5, 0.5, 0.5)
+  love.graphics.setColor(1, 1, 1)
   love.graphics.circle("fill", ballX, ballY, ballsize)
   for i, trail in ipairs(balltrail) do
     love.graphics.setColor(1, 1, 1, trail.alpha)
@@ -114,12 +130,19 @@ function love.draw() --------------------------------------------
   if shakeDuration > 0 then
     love.graphics.translate(shakeX, shakeY)
   end
+  -- Message Appears
+  if messagetimer > 0 then
+    love.graphics.setFont(bigfont)
+    love.graphics.setColor(1, 1, 1, messageAlpha)
+    love.graphics.printf(messagetext, 0, 260, 800, "center")
+  end
   -- Game Over/Winner Display
   if gameOver then
     love.graphics.setColor(1, 1, 1)
     love.graphics.printf(winner, 0, 250, 800, "center")
     love.graphics.printf("Press R to Retry", 0, 350, 800, "center")
   end
+  love.graphics.origin()
 end
 
 function love.update(dt) ------------------------------------------------
@@ -140,6 +163,18 @@ function love.update(dt) ------------------------------------------------
     if gameOver then
       return
     end
+  -- Messages Effect
+  if messagetimer > 0 then
+    messagetimer = messagetimer - dt
+    if messagetimer > 1 then
+        messageAlpha = messageAlpha + dt * 2
+    else
+        messageAlpha = messageAlpha - dt * 2
+    end
+    messageAlpha = math.min(1, math.max(0, messageAlpha))
+  else
+    messageAlpha = 0
+  end
   -- Bounderies
   playerY1 = math.max(0, playerY1)
   playerY1= math.min(500, playerY1)
@@ -165,7 +200,7 @@ function love.update(dt) ------------------------------------------------
   table.insert(balltrail, {
       x = ballX,
       y = ballY,
-      alpha = 1
+      alpha = 0.3
   })
   if #balltrail > 7 then
     table.remove(balltrail, 1)
@@ -180,8 +215,16 @@ function love.update(dt) ------------------------------------------------
     ballY - ballsize <= playerY1 + paddleheight and
     ballspeedX < 0 then
     ballspeedX = -ballspeedX
+    hitcount = hitcount + 1
     love.audio.play(paddleHit)
     screenshake(0.15, 5)
+    if hitcount >= 7 then
+      messagetext = messages[math.random(#messages)]
+      love.audio.play(Awesome)
+      messageAlpha = 0
+      messagetimer = 2
+      hitcount = 0
+    end
   end
   if ballX - ballsize  <= 755 + paddlewidth and
     ballX + ballsize >= 755 and
@@ -189,9 +232,17 @@ function love.update(dt) ------------------------------------------------
     ballY - ballsize <= playerY2 + paddleheight and
     ballspeedX > 0 then
     ballspeedX = -ballspeedX
+    hitcount = hitcount + 1
     love.audio.play(paddleHit)
     screenshake(0.15, 5)
-  end
+    if hitcount >= 7 then
+        messagetext = messages[math.random(#messages)]
+      love.audio.play(Awesome)
+        messageAlpha = 0
+        messagetimer = 2
+        hitcount = 0
+      end
+    end
   -- Wall Colliding
   if ballY - ballsize <= 0 and ballspeedY < 0 then
     ballspeedY = -ballspeedY
@@ -225,7 +276,7 @@ function love.update(dt) ------------------------------------------------
   end
 end
 
-function resetGame()
+function resetGame() --------------------------------------------
   lives1 = 3
   lives2 = 3
   playerY1 = 250
@@ -237,15 +288,20 @@ function resetGame()
   ballsize = 15
   gameOver = false
   winner = ""
+  hitcount = 0
+  messagetext = ""
+  messageAlpha = 0
+  messagetimer = 0
+  balltrail = {}
 end
 
-function love.keypressed(key)
+function love.keypressed(key) ------------------------------------------
   if key == "r" and gameOver then
     gameState = "menu"
   end
 end
 
-function love.mousepressed(x, y, button)
+function love.mousepressed(x, y, button) ---------------------------------
   if gameState == "menu" then
     local action = Menu.mousepressed(x, y, button)
     if action == "play" then
