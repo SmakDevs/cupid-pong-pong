@@ -1,3 +1,5 @@
+-- Themes
+local currentTheme = "pixel"
 -- Menu
 local gameState = "menu"
 local Menu = require("menu")
@@ -36,6 +38,11 @@ function love.load() ---------------------------------------------
   BackMusic:setVolume(0.3)
   BackMusic:play()
 
+  Space = love.graphics.newImage("Background/synth.png")
+  Pixel = love.graphics.newImage("Background/Cyber.png")
+  Bat = love.graphics.newImage("Background/bat.png")
+  Sung = love.graphics.newImage("Background/sung.png")
+
   bigfont = love.graphics.newFont("PressStart2P-Regular.ttf", 54)
   smallfont = love.graphics.newFont("PressStart2P-Regular.ttf", 20)
 end
@@ -46,6 +53,18 @@ function love.draw() --------------------------------------------
     Menu.draw()
     return
   end
+  -- Background
+  if currentTheme == "classic" then
+    love.graphics.clear(0, 0, 0)
+  elseif currentTheme == "pixel" then
+    love.graphics.draw(Pixel, 0, 0, 0, 800 / Pixel:getWidth(), 600 / Pixel:getHeight())
+  elseif currentTheme == "space" then
+    love.graphics.draw(Space, 0, 0, 0, 800 / Space:getWidth(), 600 / Space:getHeight())
+  elseif currentTheme == "batman" then
+    love.graphics.draw(Bat, 0, 0, 0, 800 / Bat:getWidth(), 600 / Bat:getHeight())
+  elseif currentTheme == "sung" then
+    love.graphics.draw(Sung, 0, 0, 0, 800 / Sung:getWidth(), 600 / Sung:getHeight())
+  end
   -- Lives Display
   love.graphics.setFont(smallfont)
   love.graphics.setColor(1, 1, 1)
@@ -54,12 +73,23 @@ function love.draw() --------------------------------------------
   love.graphics.setFont(smallfont)
   love.graphics.setColor(1, 1, 1)
   love.graphics.print("P2: " .. lives2, 680, 20)
-  -- Paddle 1
-  love.graphics.setColor(1, 1, 1)
+ -- Paddles
+  if currentTheme == "classic" then
+    love.graphics.setColor(1, 1, 1)
+  elseif currentTheme == "pixel" then
+    love.graphics.setColor(1, 1, 1)
+  elseif currentTheme == "space" then
+    love.graphics.setColor(1, 1, 1)
+  elseif currentTheme == "batman" then
+    love.graphics.setColor(1, 1, 1)
+  elseif currentTheme == "sung" then
+    love.graphics.setColor(1, 1, 1)
+  end
+
+ -- Paddles 1 & 2
   love.graphics.rectangle("fill", 30, playerY1, paddlewidth, paddleheight)
-  -- Paddle 2
-  love.graphics.setColor(1, 1, 1)
   love.graphics.rectangle("fill", 755, playerY2, paddlewidth, paddleheight)
+
   -- Ball
   love.graphics.setColor(1, 1, 1)
   love.graphics.circle("fill", ballX, ballY, ballsize)
@@ -111,7 +141,6 @@ function love.update(dt) ------------------------------------------------
     ballspeedX = -ballspeedX
     love.audio.play(paddleHit)
   end
-
   if ballX - ballsize  <= 755 + paddlewidth and
     ballX + ballsize >= 755 and
     ballY + ballsize >= playerY2 and
@@ -159,7 +188,7 @@ function resetGame()
   playerY1 = 250
   playerY2 = 250
   ballspeedX = 300
-  ballspeedX = 200
+  ballspeedY = 200
   ballX = 400
   ballY = 300
   ballsize = 15
