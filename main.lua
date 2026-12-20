@@ -6,11 +6,14 @@ local messageAlpha = 0
 local messagetimer = 0
 
 local messages = {
-  "AWESOME !",
-  "INCREDIBLE !",
-  "NICE SHOT !",
+  "AWESOME",
+  "INCREDIBLE",
+  "NICE SHOT",
   "BLAH BLAH BLAH",
-  "UNSTOPPABLE"
+  "UNSTOPPABLE",
+  "INSANE",
+  "CRAZY",
+  "SUPERB"
 }
 -- Screen Shake
 local shakeDuration = 0
