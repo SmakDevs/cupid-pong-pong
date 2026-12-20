@@ -58,10 +58,10 @@ function Menu.mousepressed(x, y, button)
         return "sung"
       elseif y >= 520 and y <= 560 then
         menuScreen = "main"
-      elseif menuScreen == "controls" then
-        if y >= 520 and y <= 560 then
-          menuScreen = "main"
-        end
+      end
+    elseif menuScreen == "controls" then
+      if y >= 520 and y <= 540 then
+        menuScreen = "main"
       end
     end
   end

@@ -1,3 +1,14 @@
+-- Screen Shake
+local shakeDuration = 0
+local shakeMagnitude = 5
+local shakeX = 0
+local shakeY = 0
+
+local function screenshake(duration, magnitude)
+  shakeDuration = duration
+  shakeMagnitude = magnitude
+end
+
 -- Themes
 local currentTheme = "classic"
 -- Menu
@@ -65,6 +76,8 @@ function love.draw() --------------------------------------------
   elseif currentTheme == "sung" then
     love.graphics.draw(Sung, 0, 0, 0, 800 / Sung:getWidth(), 600 / Sung:getHeight())
   end
+  -- Shake
+  love.graphics.translate(shakeX, shakeY)
   -- Lives Display
   love.graphics.setFont(smallfont)
   love.graphics.setColor(1, 1, 1)
@@ -85,14 +98,17 @@ function love.draw() --------------------------------------------
   elseif currentTheme == "sung" then
     love.graphics.setColor(1, 1, 1)
   end
-
  -- Paddles 1 & 2
   love.graphics.rectangle("fill", 30, playerY1, paddlewidth, paddleheight)
   love.graphics.rectangle("fill", 755, playerY2, paddlewidth, paddleheight)
-
+  love.graphics.origin()
   -- Ball
   love.graphics.setColor(1, 1, 1)
   love.graphics.circle("fill", ballX, ballY, ballsize)
+  -- Shake Effect
+  if shakeDuration > 0 then
+    love.graphics.translate(shakeX, shakeY)
+  end
   -- Game Over/Winner Display
   if gameOver then
     love.graphics.setColor(1, 1, 1)
@@ -102,6 +118,15 @@ function love.draw() --------------------------------------------
 end
 
 function love.update(dt) ------------------------------------------------
+  -- Screen Shzke effect
+  if shakeDuration > 0 then
+    shakeDuration = shakeDuration - dt
+    shakeX = love.math.random(-shakeMagnitude, shakeMagnitude)
+    shakeY = love.math.random(-shakeMagnitude, shakeMagnitude)
+  else
+    shakeX = 0
+    shakeY = 0
+  end
   -- Menu Appearing stuff
   if gameState ~= "playing" then
     return
@@ -140,6 +165,7 @@ function love.update(dt) ------------------------------------------------
     ballspeedX < 0 then
     ballspeedX = -ballspeedX
     love.audio.play(paddleHit)
+    screenshake(0.15, 5)
   end
   if ballX - ballsize  <= 755 + paddlewidth and
     ballX + ballsize >= 755 and
@@ -148,6 +174,7 @@ function love.update(dt) ------------------------------------------------
     ballspeedX > 0 then
     ballspeedX = -ballspeedX
     love.audio.play(paddleHit)
+    screenshake(0.15, 5)
   end
   -- Wall Colliding
   if ballY - ballsize <= 0 and ballspeedY < 0 then
