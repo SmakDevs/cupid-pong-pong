@@ -1,3 +1,5 @@
+-- Modes
+local gameMode = "2players"
 -- Awesome Visual Effects
 local hitcount = 0
 local messagetext = ""
@@ -195,14 +197,21 @@ function love.update(dt) ------------------------------------------------
   if love.keyboard.isDown("w") then
     playerY1 = playerY1 - paddlespeed * dt
   end
-  if love.keyboard.isDown("up") then
-    playerY2 = playerY2 - paddlespeed * dt
-  end
   if love.keyboard.isDown("s") then
     playerY1 = playerY1 + paddlespeed * dt
   end
-  if love.keyboard.isDown("down") then
-    playerY2 = playerY2 + paddlespeed * dt
+  if gameMode == "ai" then
+  if playerY2 + paddleheight / 2 < ballY then
+    playerY2 = playerY2 + 400 * dt
+  elseif playerY2 + paddleheight / 2 > ballY then
+    playerY2 = playerY2 - 400 * dt
+  end
+    else
+    if love.keyboard.isDown("up") then
+      playerY2 = playerY2 - paddlespeed * dt
+    elseif love.keyboard.isDown("down") then
+      playerY2 = playerY2 + paddlespeed * dt
+    end
   end
   --- Ball Movement
   ballX = ballX + ballspeedX * dt
@@ -315,7 +324,12 @@ function love.mousepressed(x, y, button) ---------------------------------
   if gameState == "menu" then
     local action = Menu.mousepressed(x, y, button)
     if action == "play" then
+      gameMode = "2players"
       resetGame()
+      gameState = "playing"
+    elseif action == "vsai" then
+      resetGame()
+      gameMode = "ai"
       gameState = "playing"
     elseif action == "classic" or action == "space" or action == "night" or action == "batman" or action == "sung" then
       currentTheme = action

@@ -46,6 +46,7 @@ function Menu.update(dt)
   titleTimer = titleTimer + dt
   titlescale = 1 + math.sin(titleTimer * 3) * 0.05
 end
+
 function Menu.mousepressed(x, y, button)
   if button == 1 then
     if menuScreen == "main" then
@@ -55,6 +56,8 @@ function Menu.mousepressed(x, y, button)
         menuScreen = "background"
       elseif x >= 200 and x <= 600 and y >= 460 and y <= 500 then
         menuScreen = "controls"
+      elseif x >= 300 and x <= 500 and y >= 540 and y <= 580 then
+        return "vsai"
       end
     elseif menuScreen == "background" then
       if y >= 200 and y <= 240 then
