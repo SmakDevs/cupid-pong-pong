@@ -30,7 +30,7 @@ function Menu.draw()
     love.graphics.printf("CONTROLS", 0, 100, 800, "center")
     love.graphics.printf("W/S for Player 1 Movement", 0, 200, 800, "left")
     love.graphics.printf("Arrows UP/DOWN for Player 2 Movement", 0, 260, 800, "left")
-    love.graphics.printf("Wana Return to Menu / loose a Game and Press R", 0, 320, 800, "left")
+    love.graphics.printf("Press R to return to menu", 0, 320, 800, "left")
     love.graphics.printf("BACK", 0, 520, 800, "center")
   end
 end
