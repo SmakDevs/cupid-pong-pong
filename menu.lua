@@ -28,9 +28,10 @@ function Menu.draw()
   elseif menuScreen == "controls" then
     love.graphics.setFont(smallfont)
     love.graphics.printf("CONTROLS", 0, 100, 800, "center")
-    love.graphics.printf("W/S for Player 1 Movement", 200, 800, "center")
-    love.graphics.printf("Arrows UP/DOWN for Player 2 Movement", 0, 260, 800, "center")
-    love.graphics.printf("Wana Return to Menu / loose a Game and Press R", 0, 320, 800, "center")
+    love.graphics.printf("W/S for Player 1 Movement", 0, 200, 800, "left")
+    love.graphics.printf("Arrows UP/DOWN for Player 2 Movement", 0, 260, 800, "left")
+    love.graphics.printf("Wana Return to Menu / loose a Game and Press R", 0, 320, 800, "left")
+    love.graphics.printf("BACK", 0, 520, 800, "center")
   end
 end
 
@@ -42,7 +43,7 @@ function Menu.mousepressed(x, y, button)
       elseif x >= 250 and x <= 550 and y >= 380 and y <= 420 then
         menuScreen = "background"
       elseif x >= 200 and x <= 600 and y >= 460 and y <= 500 then
-        return "controls"
+        menuScreen = "controls"
       end
     elseif menuScreen == "background" then
       if y >= 200 and y <= 240 then
@@ -53,10 +54,14 @@ function Menu.mousepressed(x, y, button)
         return "night"
       elseif y >= 380 and y <= 420 then
         return "batman"
-      elseif y >= 480 and y <= 520 then
+      elseif y >= 440 and y <= 480 then
         return "sung"
       elseif y >= 520 and y <= 560 then
         menuScreen = "main"
+      elseif menuScreen == "controls" then
+        if y >= 520 and y <= 560 then
+          menuScreen = "main"
+        end
       end
     end
   end
