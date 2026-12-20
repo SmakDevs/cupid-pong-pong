@@ -12,6 +12,7 @@ function Menu.draw()
   love.graphics.setFont(smallfont)
   love.graphics.printf("PLAY", 0, 300, 800, "center")
   love.graphics.printf("BACKGROUND", 0, 380, 800, "center")
+  love.graphics.printf("MUSIC", 0, 460, 800, "center")
 end
 
 function Menu.mousepressed(x, y, button)
@@ -20,6 +21,8 @@ function Menu.mousepressed(x, y, button)
       return "play"
     elseif x >= 250 and x <= 550 and y >= 380 and y <= 420 then
       return "background"
+    elseif x >= 200 and x <= 600 and y >= 460 and y <= 500 then
+      return "music"
     end
   end
 end
