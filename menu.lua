@@ -19,9 +19,10 @@ function Menu.draw()
     love.graphics.pop()
     -- Options
     love.graphics.setFont(smallfont)
-    love.graphics.printf("PLAY", 0, 300, 800, "center")
+    love.graphics.printf("PLAY 2P", 0, 300, 800, "center")
     love.graphics.printf("BACKGROUND", 0, 380, 800, "center")
     love.graphics.printf("CONTROLS", 0, 460, 800, "center")
+    love.graphics.printf("VS AI", 0, 540, 800, "center")
   elseif menuScreen == "background" then
     love.graphics.setFont(smallfont)
     love.graphics.printf("BACKGROUNDS", 0, 100, 800, "center")
