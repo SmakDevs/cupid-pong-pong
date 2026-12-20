@@ -1,4 +1,3 @@
-
 -- Awesome Visual Effects
 local hitcount = 0
 local messagetext = ""
@@ -8,12 +7,14 @@ local messagetimer = 0
 local messages = {
   "AWESOME",
   "INCREDIBLE",
-  "NICE SHOT",
   "BLAH BLAH BLAH",
   "UNSTOPPABLE",
   "INSANE",
   "CRAZY",
-  "SUPERB"
+  "SUPERB",
+  "OHHHH!",
+  "FIRE!",
+  "EXCELLENT"
 }
 -- Screen Shake
 local shakeDuration = 0
@@ -79,8 +80,9 @@ function love.load() ---------------------------------------------
 end
 
 function love.draw() --------------------------------------------
-  -- Main Menu things
+  -- Menu
   if gameState == "menu" then
+    love.graphics.clear(0, 0, 0)
     Menu.draw()
     return
   end
@@ -149,6 +151,11 @@ function love.draw() --------------------------------------------
 end
 
 function love.update(dt) ------------------------------------------------
+  -- Main Menu things
+  if gameState == "menu" then
+    Menu.update(dt)
+    return
+  end
   -- Screen Shzke effect
   if shakeDuration > 0 then
     shakeDuration = shakeDuration - dt

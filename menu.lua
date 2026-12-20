@@ -1,3 +1,5 @@
+local titleTimer = 0
+local titlescale = 1
 
 local Menu = {}
 local smallfont = love.graphics.newFont("PressStart2P-Regular.ttf", 20)
@@ -9,8 +11,12 @@ function Menu.draw()
 
   if menuScreen == "main" then
     --Tittle
+    love.graphics.push()
+    love.graphics.translate(400, 120)
+    love.graphics.scale(titlescale, titlescale)
     love.graphics.setFont(bigfont)
-    love.graphics.printf("PONG PONG", 0, 80, 800, "center")
+    love.graphics.printf("PONG PONG", -400, 10, 800, "center")
+    love.graphics.pop()
     -- Options
     love.graphics.setFont(smallfont)
     love.graphics.printf("PLAY", 0, 300, 800, "center")
@@ -35,6 +41,10 @@ function Menu.draw()
   end
 end
 
+function Menu.update(dt)
+  titleTimer = titleTimer + dt
+  titlescale = 1 + math.sin(titleTimer * 3) * 0.05
+end
 function Menu.mousepressed(x, y, button)
   if button == 1 then
     if menuScreen == "main" then
