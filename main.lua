@@ -198,7 +198,7 @@ end
 
 function love.keypressed(key)
   if key == "r" and gameOver then
-    resetGame()
+    gameState = "menu"
   end
 end
 

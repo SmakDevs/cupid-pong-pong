@@ -15,7 +15,7 @@ function Menu.draw()
     love.graphics.setFont(smallfont)
     love.graphics.printf("PLAY", 0, 300, 800, "center")
     love.graphics.printf("BACKGROUND", 0, 380, 800, "center")
-    love.graphics.printf("MUSIC", 0, 460, 800, "center")
+    love.graphics.printf("CONTROLS", 0, 460, 800, "center")
   elseif menuScreen == "background" then
     love.graphics.setFont(smallfont)
     love.graphics.printf("BACKGROUNDS", 0, 100, 800, "center")
@@ -25,6 +25,10 @@ function Menu.draw()
     love.graphics.printf("BATMAN", 0, 380, 800, "center")
     love.graphics.printf("SUNG JIN WOO", 0, 440, 800, "center")
     love.graphics.printf("BACK", 0, 520, 800, "center")
+  elseif menuScreen == "controls" then
+    love.graphics.setFont(smallfont)
+    love.graphics.printf("CONTROLS", 0, 100, 800, "center")
+    love.graphics.printf("W/S for Player 1 Movement", 200, 800, "center")
   end
 
 end
@@ -37,7 +41,7 @@ function Menu.mousepressed(x, y, button)
       elseif x >= 250 and x <= 550 and y >= 380 and y <= 420 then
         menuScreen = "background"
       elseif x >= 200 and x <= 600 and y >= 460 and y <= 500 then
-        return "music"
+        return "controls"
       end
     elseif menuScreen == "background" then
       if y >= 200 and y <= 240 then
