@@ -1,6 +1,6 @@
 # Pong Pong
 
-[![Pong Pong](https://cupid.hackclub.com/api/games/3fj7ycxmf4/thumbnail.png?v=17804f25f5ec)](https://cupid.hackclub.com/play/3fj7ycxmf4)
+[![Pong Pong](https://cupid.hackclub.com/api/games/3fj7ycxmf4/thumbnail.png?v=8f90c6612539)](https://cupid.hackclub.com/play/3fj7ycxmf4)
 
 Pong Pong is a classic retro game I made, inspired by Arcade Retro "Pong"
 Even if you don't enjoy the gameplay, you'll still love the Background Music
